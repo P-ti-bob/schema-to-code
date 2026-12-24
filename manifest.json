@@ -1,0 +1,10 @@
+{
+  "id": "schema-to-code",
+  "name": "Schema to Code",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.7",
+  "description": "Turn Excalidraw flowcharts into Bash, JavaScript or Python scripts. Requires the Excalidraw plugin.",
+  "author": "P-ti-bob",
+  "authorUrl": "https://github.com/P-ti-bob",
+  "isDesktopOnly": false
+}

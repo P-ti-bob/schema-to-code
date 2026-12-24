@@ -1,0 +1,12 @@
+{
+  "name": "schema-to-code",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/test.mjs"
+  }
+}

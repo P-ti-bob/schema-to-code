@@ -1,0 +1,8 @@
+.schema-to-code-modal { width: min(900px, 95vw); }
+.schema-to-code-messages { max-height: 30vh; overflow-y: auto; margin-bottom: var(--size-4-3); }
+.schema-to-code-message { display: flex; align-items: baseline; gap: var(--size-4-2); padding: var(--size-2-2) 0; }
+.schema-to-code-message span { flex: 1; user-select: text; }
+.schema-to-code-message.is-error strong { color: var(--text-error); }
+.schema-to-code-message.is-warning strong { color: var(--text-warning); }
+.schema-to-code-message.is-info strong { color: var(--text-muted); }
+.schema-to-code-result { width: 100%; height: 50vh; resize: vertical; white-space: pre; font-family: var(--font-monospace); font-size: var(--font-ui-small); }
