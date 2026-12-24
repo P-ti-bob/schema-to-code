@@ -24,7 +24,7 @@ function run(d, language, { args = [], input = "", env = {}, edit = (c) => c } =
   const [program, ext] = RUN[language], file = join(dir, "script." + ext);
   writeFileSync(file, edit(code));
   const r = spawnSync(program, [file, ...args], { input, encoding: "utf8", cwd: dir, timeout: 20000, env: { ...process.env, PATH: join(dir, "bin") + delimiter + process.env.PATH, ...env } });
-  return { out: r.stdout.trim().split("\n").filter(Boolean).join(" "), err: r.stderr, status: r.status, code };
+  return { out: r.stdout.replaceAll("\r\n", "\n").trim().split("\n").filter(Boolean).join(" "), err: r.stderr, status: r.status, code };
 }
 /** Same drawing, three languages, same behaviour. */
 function same(name, build, cases, { skip = [] } = {}) {
@@ -132,7 +132,7 @@ same("remote steps from the legend", (d) => {
   const f = d.frame("legend"); d.step("run: ssh root@$target", { frame: f, raw: { backgroundColor: "#ffc9c9" } });
   d.chain(d.step("target = host1"), d.step("word = it's $target"), d.step("$ echo \"remote $word\"", { raw: { backgroundColor: "#ffc9c9" } }), d.step("$ echo local"));
 }, [{ out: "[ssh root@host1] remote it's host1 local" }],
-  { skip: windows ? ["python", "javascript"] : [] }); // Windows programs can't start the fake ssh, a Bash script
+  { skip: windows ? ALL : [] }); // Windows finds the real ssh before the fake one
 
 same("legend can redefine arrows and colours", (d) => {
   const f = d.frame("Legend"), x = d.step("", { frame: f }), y = d.step("", { frame: f });
