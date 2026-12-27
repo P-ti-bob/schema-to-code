@@ -19,6 +19,12 @@ for server in "${servers[@]}"; do
 done
 ```
 
+## Everything you can draw
+
+Shapes, arrows, colours, loops and refused drawings on one page, each with the Bash it produces. Click the image to zoom.
+
+[![Every drawing action of Schema to Code](examples/features.svg)](examples/features.svg)
+
 ## Install
 
 You need Obsidian 1.8.7 or later with the Excalidraw plugin.
